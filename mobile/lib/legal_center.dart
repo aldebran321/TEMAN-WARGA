@@ -34,7 +34,7 @@ class LegalCenterPage extends StatelessWidget {
                   ('Data sensitif', 'Jangan mengirim NIK, nomor KK, data kesehatan, data anak, alamat rumah, atau lokasi presisi melalui aplikasi versi ini.'),
                   ('Hak pengguna', 'Permintaan akses, koreksi, penghapusan, penarikan persetujuan, atau pertanyaan privasi membutuhkan kanal kontak pengelola yang aktif. Kanal tersebut belum dikonfigurasi pada versi pengembangan ini.'),
                   ('Keamanan dan insiden', 'Pengelola wajib membatasi akses, melindungi data, dan menjalankan prosedur respons insiden serta pemberitahuan sesuai hukum yang berlaku.'),
-                  ('Status dokumen', 'Draf v1.0. Identitas pengelola dan kontak resmi belum dilengkapi. Dokumen final harus ditinjau sebelum rilis publik.'),
+                  ('Status dokumen', 'Draf v1.0. Bentuk pengelola yang dipilih adalah organisasi atau komunitas. Nama resmi, status hukum, alamat korespondensi, dan kontak resmi belum ditetapkan. Dokumen final harus ditinjau sebelum rilis publik.'),
                 ],
               ),
               _LegalDocument(
@@ -45,7 +45,7 @@ class LegalCenterPage extends StatelessWidget {
                   ('Informasi publik', 'Informasi dapat berubah. Pengguna harus memeriksa sumber resmi, tanggal verifikasi, dan mengonfirmasi informasi penting kepada penyedia layanan.'),
                   ('Konten pengguna', 'Jika kontribusi warga kelak diaktifkan, konten harus sah dan tidak boleh berisi penipuan, ancaman, doxing, fitnah, spam, ujaran kebencian, eksploitasi anak, atau pelanggaran hak.'),
                   ('Layanan darurat', 'Dalam keadaan darurat, hubungi layanan darurat resmi. Jangan mengandalkan aplikasi sebagai satu-satunya sumber informasi keselamatan.'),
-                  ('Kontak pengelola', 'Identitas pengelola dan email pengaduan belum dikonfigurasi. Ketentuan ini masih draf dan belum boleh dianggap sebagai dokumen final.'),
+                  ('Kontak pengelola', 'Calon pengelola adalah organisasi atau komunitas. Nama resmi, status hukum, pihak yang bertanggung jawab, dan email pengaduan belum dikonfirmasi. Ketentuan ini masih draf dan belum boleh dianggap sebagai dokumen final.'),
                 ],
               ),
               _LegalDocument(
@@ -95,7 +95,7 @@ class _LegalDocument extends StatelessWidget {
                 children: [
                   Icon(Icons.info_outline, color: _green),
                   SizedBox(width: 8),
-                  Expanded(child: Text('DOKUMEN DRAF — belum final dan belum menjadi bukti kepatuhan hukum. Identitas pengelola serta kanal kontak masih harus dilengkapi.')),
+                  Expanded(child: Text('DOKUMEN DRAF — calon pengelola: organisasi/komunitas. Nama resmi, status hukum, alamat, dan kanal kontak belum dikonfirmasi. Ini bukan bukti kepatuhan hukum.')),
                 ],
               ),
             ),
