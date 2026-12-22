@@ -56,7 +56,7 @@ test('Indonesian region catalogue loads all four linked levels', () async {
     await tester.tap(find.text('Privasi, Ketentuan & Pedoman Komunitas'));
     await tester.pumpAndSettle();
     expect(find.text('Kebijakan Privasi'), findsOneWidget);
-    expect(find.text('DOKUMEN DRAF — belum final dan belum menjadi bukti kepatuhan hukum. Identitas pengelola serta kanal kontak masih harus dilengkapi.'), findsOneWidget);
+    expect(find.text('DOKUMEN DRAF — calon pengelola: organisasi/komunitas. Nama resmi, status hukum, alamat, dan kanal kontak belum dikonfirmasi. Ini bukan bukti kepatuhan hukum.'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Pusat Pelaporan'));
