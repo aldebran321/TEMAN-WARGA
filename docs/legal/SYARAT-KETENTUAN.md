@@ -26,8 +26,10 @@ Tautan atau informasi pihak ketiga tunduk pada ketentuan dan kebijakan pihak ter
 Fitur dapat berubah, dihentikan sementara, atau diperbaiki untuk keamanan dan operasional. Pengelola akan mengupayakan pemberitahuan untuk perubahan material.
 
 ## 9. Pengaduan dan kontak
-Pengaduan layanan: **[EMAIL PENGADUAN AKTIF]**.  
-Identitas pengelola dan kontak wajib dilengkapi sebelum dokumen ini diterbitkan sebagai ketentuan final.
+Bentuk pengelola yang dipilih: **Organisasi atau komunitas**.  
+Nama resmi organisasi/komunitas: **[BELUM DITETAPKAN]**.  
+Pengaduan layanan: **[EMAIL RESMI BELUM DISEDIAKAN]**.  
+Nama, bentuk hukum, pihak yang bertanggung jawab, alamat korespondensi, dan kontak wajib dilengkapi sebelum dokumen ini diterbitkan sebagai ketentuan final.
 
 ## 10. Hukum yang berlaku
 Ketentuan ini ditafsirkan berdasarkan hukum Republik Indonesia, dengan tetap menghormati hak pengguna berdasarkan peraturan yang berlaku.
