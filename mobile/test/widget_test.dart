@@ -59,7 +59,12 @@ test('Indonesian region catalogue loads all four linked levels', () async {
     expect(find.text('DOKUMEN DRAF — calon pengelola: organisasi/komunitas. Nama resmi, status hukum, alamat, dan kanal kontak belum dikonfirmasi. Ini bukan bukti kepatuhan hukum.'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Pusat Pelaporan'));
+    // Re-select the account destination after returning from the pushed route.
+    await tester.tap(find.text('Akun').last);
+    await tester.pumpAndSettle();
+    final reportMenu = find.text('Pusat Pelaporan');
+    await tester.ensureVisible(reportMenu);
+    await tester.tap(reportMenu);
     await tester.pumpAndSettle();
     expect(find.text('Pelaporan publik belum aktif'), findsOneWidget);
   });
