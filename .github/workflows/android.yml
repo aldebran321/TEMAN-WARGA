@@ -2,7 +2,7 @@ name: Android Flutter CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/regional-navigation-v0.2.0]
     paths:
       - 'mobile/**'
       - 'docs/legal/**'
