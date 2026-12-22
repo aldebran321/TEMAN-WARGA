@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'region_catalog.dart';
 
@@ -207,7 +207,7 @@ class _HomePageState extends State<HomePage> {
                   onTap: _chooseRegion,
                   child: Container(
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(color: Colors.white.withOpacity(0.14), borderRadius: BorderRadius.circular(12)),
+                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(12)),
                     child: Row(children: [
                       const Icon(Icons.location_on_outlined, color: Color(0xFFFFE7A3)),
                       const SizedBox(width: 8),
@@ -292,7 +292,7 @@ class _RegionPickerSheetState extends State<RegionPickerSheet> {
   }) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: DropdownButtonFormField<String>(
-          value: value,
+          initialValue: value,
           isExpanded: true,
           decoration: InputDecoration(
             labelText: label,
