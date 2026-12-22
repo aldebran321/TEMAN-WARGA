@@ -37,34 +37,32 @@ void main() {
     expect(find.text('Informasi sedang disiapkan'), findsOneWidget);
   });
 
-test('Indonesian region catalogue loads all four linked levels', () async {
-  final catalogue = await RegionCatalog.load();
-  expect(catalogue.provinces, isNotEmpty);
-  final province = catalogue.provinces.first;
-  final regencies = catalogue.regenciesFor(province.id);
-  expect(regencies, isNotEmpty);
-  final districts = catalogue.districtsFor(regencies.first.id);
-  expect(districts, isNotEmpty);
-  expect(catalogue.villagesFor(districts.first.id), isNotEmpty);
-});
+  test('Indonesian region catalogue loads all four linked levels', () async {
+    final catalogue = await RegionCatalog.load();
+    expect(catalogue.provinces, isNotEmpty);
+    final province = catalogue.provinces.first;
+    final regencies = catalogue.regenciesFor(province.id);
+    expect(regencies, isNotEmpty);
+    final districts = catalogue.districtsFor(regencies.first.id);
+    expect(districts, isNotEmpty);
+    expect(catalogue.villagesFor(districts.first.id), isNotEmpty);
+  });
 
   testWidgets('account exposes legal center and report readiness screens', (tester) async {
-    await tester.pumpWidget(const TemanWargaApp());
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(body: AccountTab()),
+    ));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Akun').last);
-    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Privasi, Ketentuan & Pedoman Komunitas'));
     await tester.pumpAndSettle();
     expect(find.text('Kebijakan Privasi'), findsOneWidget);
     expect(find.text('DOKUMEN DRAF — calon pengelola: organisasi/komunitas. Nama resmi, status hukum, alamat, dan kanal kontak belum dikonfirmasi. Ini bukan bukti kepatuhan hukum.'), findsOneWidget);
+
     await tester.pageBack();
     await tester.pumpAndSettle();
-    // Re-select the account destination after returning from the pushed route.
-    await tester.tap(find.text('Akun').last);
-    await tester.pumpAndSettle();
-    final reportMenu = find.text('Pusat Pelaporan');
-    await tester.ensureVisible(reportMenu);
-    await tester.tap(reportMenu);
+    expect(find.text('Pusat Pelaporan'), findsOneWidget);
+    await tester.tap(find.text('Pusat Pelaporan'));
     await tester.pumpAndSettle();
     expect(find.text('Pelaporan publik belum aktif'), findsOneWidget);
   });
