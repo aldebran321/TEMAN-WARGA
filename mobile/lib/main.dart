@@ -331,22 +331,6 @@ class _RegionPickerSheetState extends State<RegionPickerSheet> {
               final regencies = catalog.regenciesFor(provinceId);
               final districts = catalog.districtsFor(regencyId);
               final villages = catalog.villagesFor(districtId);
-              final selected = <String>[
-                for (final list in [
-                  catalog.provinces,
-                  regencies,
-                  districts,
-                  villages,
-                ])
-                  if (list.isNotEmpty)
-                    list.firstWhere((item) => item.id == switch (list.length) {
-                      _ when identical(list, catalog.provinces) => provinceId,
-                      _ when identical(list, regencies) => regencyId,
-                      _ when identical(list, districts) => districtId,
-                      _ => villageId,
-                    }, orElse: () => list.first).name,
-              ];
-
               return SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                   Row(children: [
@@ -397,7 +381,15 @@ class _RegionPickerSheetState extends State<RegionPickerSheet> {
                   const SizedBox(height: 8),
                   SizedBox(width: double.infinity, child: FilledButton(
                     onPressed: provinceId != null && regencyId != null && districtId != null && villageId != null
-                        ? () => Navigator.pop(context, selected.join(' • '))
+                        ? () {
+                          final names = [
+                            catalog.provinces.firstWhere((item) => item.id == provinceId).name,
+                            regencies.firstWhere((item) => item.id == regencyId).name,
+                            districts.firstWhere((item) => item.id == districtId).name,
+                            villages.firstWhere((item) => item.id == villageId).name,
+                          ];
+                          Navigator.pop(context, names.join(' • '));
+                        }
                         : null,
                     child: const Text('Simpan Wilayah'),
                   )),
