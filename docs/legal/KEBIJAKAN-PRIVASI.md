@@ -6,9 +6,11 @@
 ## 1. Identitas dan ruang lingkup
 Teman Warga adalah aplikasi independen untuk membantu masyarakat menemukan informasi publik dan komunitas. Teman Warga bukan aplikasi resmi pemerintah dan tidak mewakili instansi pemerintah mana pun.
 
-Pengelola aplikasi: **[ISI NAMA ORANG/BADAN USAHA PENGELOLA]**  
-Alamat korespondensi: **[ISI ALAMAT KORESPONDENSI USAHA]**  
-Email privasi/pengaduan: **[ISI EMAIL AKTIF]**
+Bentuk pengelola yang dipilih: **Organisasi atau komunitas**.  
+Nama resmi organisasi/komunitas: **[BELUM DITETAPKAN]**  
+Status/bentuk hukum dan pihak yang bertanggung jawab: **[PERLU DIKONFIRMASI]**  
+Alamat korespondensi: **[BELUM DIISI]**  
+Email privasi/pengaduan resmi: **[BELUM DISEDIAKAN]**
 
 Jangan menerbitkan aplikasi untuk publik sebelum identitas pengelola dan alamat kontak di atas diisi serta diuji.
 
