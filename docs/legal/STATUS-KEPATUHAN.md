@@ -9,6 +9,11 @@
 - Baseline keamanan dan SOP respons insiden/moderasi.
 - Pernyataan bahwa aplikasi independen dan bukan aplikasi resmi pemerintah.
 
+## Keputusan bentuk pengelola
+- Calon pengelola dipilih sebagai **organisasi atau komunitas**.
+- Nama resmi, bentuk/status hukum, pihak yang berwenang mewakili, alamat korespondensi, dan email resmi belum dikonfirmasi.
+- Jangan menyebut organisasi/komunitas sebagai badan hukum atau mengajukan pendaftaran atas namanya sebelum status dan kewenangan perwakilan diverifikasi.
+
 ## Belum dapat dinyatakan selesai
 - Identitas hukum pengelola, alamat korespondensi, email privasi/pengaduan.
 - Penelaahan dokumen oleh penasihat hukum Indonesia.
