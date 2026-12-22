@@ -206,7 +206,7 @@ class _HomePageState extends State<HomePage> {
                   onTap: _chooseRegion,
                   child: Container(
                     padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(12)),
+                    decoration: BoxDecoration(color: Colors.white.withOpacity(0.14), borderRadius: BorderRadius.circular(12)),
                     child: Row(children: [
                       const Icon(Icons.location_on_outlined, color: Color(0xFFFFE7A3)),
                       const SizedBox(width: 8),
@@ -446,7 +446,12 @@ class CategoryDetailPage extends StatefulWidget {
 }
 
 class _CategoryDetailPageState extends State<CategoryDetailPage> {
-  late bool isSaved = widget.isSaved;
+  late bool isSaved;
+  @override
+  void initState() {
+    super.initState();
+    isSaved = widget.isSaved;
+  }
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
@@ -485,7 +490,7 @@ class AccountTab extends StatelessWidget {
   Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(20), children: [
     const CircleAvatar(radius: 34, backgroundColor: softGreen, child: Icon(Icons.people_outline, color: emerald, size: 34)),
     const SizedBox(height: 16),
-    const Text('TEMAN WARGA', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold, color: navy)),
+    const Text('Tentang Aplikasi', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold, color: navy)),
     const SizedBox(height: 8),
     const Text('Masyarakat dapat membaca informasi publik tanpa membuat akun. Login akan disediakan khusus untuk admin pusat dan admin wilayah.'),
     const SizedBox(height: 16),
