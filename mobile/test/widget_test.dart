@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:teman_warga/main.dart';
+import 'package:teman_warga/region_catalog.dart';
 
 void main() {
   setUp(() {
@@ -35,3 +36,14 @@ void main() {
     expect(find.text('Informasi sedang disiapkan'), findsOneWidget);
   });
 }
+
+test('Indonesian region catalogue loads all four linked levels', () async {
+  final catalogue = await RegionCatalog.load();
+  expect(catalogue.provinces, isNotEmpty);
+  final province = catalogue.provinces.first;
+  final regencies = catalogue.regenciesFor(province.id);
+  expect(regencies, isNotEmpty);
+  final districts = catalogue.districtsFor(regencies.first.id);
+  expect(districts, isNotEmpty);
+  expect(catalogue.villagesFor(districts.first.id), isNotEmpty);
+});
