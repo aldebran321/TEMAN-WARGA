@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'region_catalog.dart';
 
 void main() => runApp(const TemanWargaApp());
 
@@ -270,87 +271,146 @@ class RegionPickerSheet extends StatefulWidget {
 }
 
 class _RegionPickerSheetState extends State<RegionPickerSheet> {
-  late final TextEditingController province;
-  late final TextEditingController city;
-  late final TextEditingController district;
-  late final TextEditingController village;
+  late final Future<RegionCatalog> catalogFuture;
+  String? provinceId;
+  String? regencyId;
+  String? districtId;
+  String? villageId;
 
   @override
   void initState() {
     super.initState();
-    final parts = widget.initialRegion.split(' • ');
-    province = TextEditingController(text: parts.isNotEmpty && widget.initialRegion.isNotEmpty ? parts[0] : '');
-    city = TextEditingController(text: parts.length > 1 ? parts[1] : '');
-    district = TextEditingController(text: parts.length > 2 ? parts[2] : '');
-    village = TextEditingController(text: parts.length > 3 ? parts[3] : '');
+    catalogFuture = RegionCatalog.load();
   }
 
-  @override
-  void dispose() {
-    province.dispose(); city.dispose(); district.dispose(); village.dispose();
-    super.dispose();
-  }
-
-  Widget _field(String label, TextEditingController controller, {String? hint}) => Padding(
+  Widget _dropdown({
+    required String label,
+    required List<RegionOption> items,
+    required String? value,
+    required ValueChanged<String?> onChanged,
+    bool enabled = true,
+  }) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: TextField(
-          controller: controller,
-          textCapitalization: TextCapitalization.words,
-          decoration: InputDecoration(labelText: label, hintText: hint, prefixIcon: const Icon(Icons.location_on_outlined)),
+        child: DropdownButtonFormField<String>(
+          value: value,
+          isExpanded: true,
+          decoration: InputDecoration(
+            labelText: label,
+            prefixIcon: const Icon(Icons.location_on_outlined),
+          ),
+          hint: Text('Pilih $label'),
+          items: items.map((item) => DropdownMenuItem(
+            value: item.id,
+            child: Text(item.name, overflow: TextOverflow.ellipsis),
+          )).toList(),
+          onChanged: enabled ? onChanged : null,
         ),
       );
-
-  void _useExample() {
-    province.text = 'Banten';
-    city.text = 'Kabupaten Tangerang';
-    district.text = 'Curug';
-    village.text = 'Curug Wetan';
-    setState(() {});
-  }
 
   @override
   Widget build(BuildContext context) => SafeArea(
         child: Padding(
           padding: EdgeInsets.fromLTRB(20, 18, 20, MediaQuery.of(context).viewInsets.bottom + 20),
-          child: SingleChildScrollView(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Row(children: [
-                const Expanded(child: Text('Pilih Wilayah', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: navy))),
-                IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close)),
-              ]),
-              const Text('Isi dari tingkat provinsi hingga desa/kelurahan. Pemilihan dilakukan manual, tanpa GPS.',
-                  style: TextStyle(color: Colors.black54)),
-              const SizedBox(height: 16),
-              _field('Provinsi', province, hint: 'Contoh: Banten'),
-              _field('Kabupaten/Kota', city, hint: 'Contoh: Kabupaten Tangerang'),
-              _field('Kecamatan', district, hint: 'Contoh: Curug'),
-              _field('Desa/Kelurahan', village, hint: 'Contoh: Curug Wetan'),
-              OutlinedButton.icon(
-                onPressed: _useExample,
-                icon: const Icon(Icons.my_location_outlined),
-                label: const Text('Isi contoh wilayah Curug'),
-              ),
-              const SizedBox(height: 12),
-              SizedBox(width: double.infinity, child: FilledButton(
-                onPressed: () {
-                  final values = [province, city, district, village].map((e) => e.text.trim()).toList();
-                  if (values.any((e) => e.isEmpty)) {
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Lengkapi keempat tingkat wilayah terlebih dahulu.')));
-                    return;
-                  }
-                  Navigator.pop(context, values.join(' • '));
-                },
-                child: const Text('Simpan Wilayah'),
-              )),
-              const SizedBox(height: 6),
-              const Text('Catatan: isian wilayah saat ini disimpan di perangkat. Sinkronisasi dan katalog wilayah nasional akan ditambahkan setelah database wilayah tersedia.',
-                  style: TextStyle(fontSize: 11, color: Colors.black54)),
-            ]),
+          child: FutureBuilder<RegionCatalog>(
+            future: catalogFuture,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState != ConnectionState.done) {
+                return const Padding(
+                  padding: EdgeInsets.all(36),
+                  child: Center(child: CircularProgressIndicator(color: emerald)),
+                );
+              }
+              if (snapshot.hasError || !snapshot.hasData) {
+                return Column(mainAxisSize: MainAxisSize.min, children: [
+                  const Text('Katalog wilayah belum dapat dimuat. Periksa data aplikasi lalu coba kembali.'),
+                  TextButton(onPressed: () => Navigator.pop(context), child: const Text('Tutup')),
+                ]);
+              }
+
+              final catalog = snapshot.data!;
+              final regencies = catalog.regenciesFor(provinceId);
+              final districts = catalog.districtsFor(regencyId);
+              final villages = catalog.villagesFor(districtId);
+              final selected = <String>[
+                for (final list in [
+                  catalog.provinces,
+                  regencies,
+                  districts,
+                  villages,
+                ])
+                  if (list.isNotEmpty)
+                    list.firstWhere((item) => item.id == switch (list.length) {
+                      _ when identical(list, catalog.provinces) => provinceId,
+                      _ when identical(list, regencies) => regencyId,
+                      _ when identical(list, districts) => districtId,
+                      _ => villageId,
+                    }, orElse: () => list.first).name,
+              ];
+
+              return SingleChildScrollView(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                  Row(children: [
+                    const Expanded(child: Text('Pilih Wilayah', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: navy))),
+                    IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close)),
+                  ]),
+                  const Text('Pilih wilayah secara bertingkat. Daftar tersedia dari katalog wilayah Indonesia dan tidak memerlukan GPS.'),
+                  const SizedBox(height: 16),
+                  _dropdown(
+                    label: 'Provinsi',
+                    items: catalog.provinces,
+                    value: provinceId,
+                    onChanged: (value) => setState(() {
+                      provinceId = value;
+                      regencyId = null;
+                      districtId = null;
+                      villageId = null;
+                    }),
+                  ),
+                  _dropdown(
+                    label: 'Kabupaten/Kota',
+                    items: regencies,
+                    value: regencyId,
+                    enabled: provinceId != null,
+                    onChanged: (value) => setState(() {
+                      regencyId = value;
+                      districtId = null;
+                      villageId = null;
+                    }),
+                  ),
+                  _dropdown(
+                    label: 'Kecamatan',
+                    items: districts,
+                    value: districtId,
+                    enabled: regencyId != null,
+                    onChanged: (value) => setState(() {
+                      districtId = value;
+                      villageId = null;
+                    }),
+                  ),
+                  _dropdown(
+                    label: 'Desa/Kelurahan',
+                    items: villages,
+                    value: villageId,
+                    enabled: districtId != null,
+                    onChanged: (value) => setState(() => villageId = value),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(width: double.infinity, child: FilledButton(
+                    onPressed: provinceId != null && regencyId != null && districtId != null && villageId != null
+                        ? () => Navigator.pop(context, selected.join(' • '))
+                        : null,
+                    child: const Text('Simpan Wilayah'),
+                  )),
+                  const SizedBox(height: 8),
+                  const Text('Pilihan wilayah disimpan di perangkat. Sinkronisasi dengan Supabase akan dilakukan pada tahap integrasi backend.',
+                      style: TextStyle(fontSize: 11, color: Colors.black54)),
+                ]),
+              );
+            },
           ),
         ),
       );
 }
-
 class ExploreTab extends StatefulWidget {
   const ExploreTab({super.key, required this.onOpen});
   final ValueChanged<ServiceCategory> onOpen;
