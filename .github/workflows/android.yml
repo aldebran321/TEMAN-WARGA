@@ -2,9 +2,10 @@ name: Android Flutter CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/regional-navigation-v0.2.0]
     paths:
       - 'mobile/**'
+      - 'docs/legal/**'
       - '.github/workflows/android.yml'
   pull_request:
     branches: [main]
@@ -35,8 +36,68 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Generate Android platform files
+        run: |
+          if [ ! -f android/app/build.gradle ] && [ ! -f android/app/build.gradle.kts ]; then
+            flutter create --platforms=android --project-name teman_warga .
+          fi
       - name: Install dependencies
         run: flutter pub get
+      - name: Rebuild launcher icon as a clean PNG
+        run: |
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+
+          size = 512
+          im = Image.new("RGB", (size, size), "#0A1F44")
+          d = ImageDraw.Draw(im)
+
+          # Soft inset frame and community-house silhouette.
+          d.rounded_rectangle((22, 22, 490, 490), radius=92, outline="#D4AF37", width=9)
+          d.ellipse((82, 55, 430, 403), fill="#12345A")
+          d.polygon([(92, 220), (256, 82), (420, 220)], fill="#087B55", outline="#D4AF37")
+          d.rounded_rectangle((125, 205, 387, 385), radius=18, fill="#FFFFF0", outline="#D4AF37", width=7)
+          d.rectangle((224, 282, 288, 385), fill="#D4AF37")
+          d.rounded_rectangle((151, 245, 205, 300), radius=8, fill="#20D6B0")
+          d.rounded_rectangle((307, 245, 361, 300), radius=8, fill="#20D6B0")
+
+          # Indonesian flag.
+          d.line((405, 75, 405, 205), fill="#FFFFF0", width=8)
+          d.rectangle((409, 82, 475, 107), fill="#E53935")
+          d.rectangle((409, 107, 475, 132), fill="#FFFFF0")
+
+          # Diverse residents in front of the house.
+          people = [
+              (112, 365, "#8D5524", "#20D6B0"),
+              (180, 382, "#F1C27D", "#FFE000"),
+              (332, 382, "#C68642", "#20D6B0"),
+              (400, 365, "#5C3836", "#FFE000"),
+          ]
+          for x, y, skin, shirt in people:
+              d.ellipse((x-23, y-55, x+23, y-9), fill=skin)
+              d.rounded_rectangle((x-31, y-12, x+31, y+52), radius=18, fill=shirt)
+
+          # Friendly title lettering, using a bundled system font.
+          try:
+              font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 27)
+          except OSError:
+              font = ImageFont.load_default()
+          label = "TEMAN WARGA"
+          box = d.textbbox((0, 0), label, font=font)
+          d.text(((size-(box[2]-box[0]))/2, 438), label, font=font, fill="#FFFFF0",
+                 stroke_width=1, stroke_fill="#0A1F44")
+
+          out = Path("assets/app_icon.png")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          im.save(out, format="PNG", optimize=True)
+          check = Image.open(out)
+          check.verify()
+          print(f"Generated valid {size}x{size} PNG: {out}")
+          PY
+      - name: Generate launcher icons
+        run: dart run flutter_launcher_icons
       - name: Analyze
         run: flutter analyze
       - name: Test

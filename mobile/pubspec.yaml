@@ -1,15 +1,31 @@
 name: teman_warga
 description: Aplikasi informasi dan layanan komunitas TEMAN WARGA.
 publish_to: "none"
-version: 0.1.0+1
+version: 0.2.0+3
 environment:
   sdk: ">=3.4.0 <4.0.0"
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.0.0
+  shared_preferences: ^2.5.3
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
 flutter:
   uses-material-design: true
+  assets:
+    - assets/wilayah/provinces.csv
+    - assets/wilayah/regencies.csv
+    - assets/wilayah/districts.csv
+    - assets/wilayah/villages.csv
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/app_icon.png
+  adaptive_icon_background: "#0A1F44"
+  adaptive_icon_foreground: assets/app_icon.png
+  min_sdk_android: 21
