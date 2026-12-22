@@ -42,7 +42,13 @@
 - [ ] Jangan tampilkan alamat, sekolah, lokasi real-time, atau foto anak secara terbuka tanpa dasar yang sah.
 - [ ] Pastikan desain aksesibel dan tidak mengekspos kelompok rentan.
 
-## G. Sebelum rilis publik
+## G. Integrasi aplikasi saat ini
+- [x] Tambahkan layar Privasi, Ketentuan, dan Pedoman Komunitas pada menu Akun.
+- [x] Tambahkan layar status Pusat Pelaporan yang menjelaskan bahwa kanal pengiriman laporan belum aktif.
+- [ ] Bangun backend laporan, antrean moderator, kontrol akses, audit log, dan retensi sebelum menerima UGC.
+- [ ] Ganti placeholder identitas/kontak dengan data pengelola yang benar.
+
+## H. Sebelum rilis publik
 - [ ] Tinjau dokumen ini bersama penasihat hukum Indonesia.
 - [ ] Isi semua placeholder pada Kebijakan Privasi dan Syarat & Ketentuan.
 - [ ] Publikasikan dokumen di URL yang stabil dan mudah diakses.
