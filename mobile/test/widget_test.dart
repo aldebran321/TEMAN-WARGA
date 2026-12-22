@@ -21,7 +21,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Jelajahi').last);
     await tester.pumpAndSettle();
-    expect(find.byHintText('Cari layanan atau informasi...'), findsOneWidget);
+    expect(find.byWidgetPredicate((widget) => widget is TextField && widget.decoration?.hintText == 'Cari layanan atau informasi...'), findsOneWidget);
     await tester.tap(find.text('Tersimpan').last);
     await tester.pumpAndSettle();
     expect(find.text('Belum ada yang disimpan'), findsOneWidget);
