@@ -19,8 +19,10 @@ Menangani dugaan akses tanpa izin, kebocoran data, akun admin diambil alih, malw
 - Vendor: aktifkan prosedur insiden dalam kontrak dan minta bukti penanganan.
 
 ## Kontak operasional
-Penanggung jawab insiden: **[TETAPKAN NAMA/PERAN]**
-Kontak internal darurat: **[TETAPKAN KANAL AMAN]**
-Kontak privasi publik: **[ISI EMAIL AKTIF SEBELUM RILIS]**
+Bentuk pengelola yang dipilih: **Organisasi atau komunitas**.
+Nama resmi organisasi/komunitas: **[BELUM DITETAPKAN]**
+Penanggung jawab insiden dari organisasi/komunitas: **[BELUM DITETAPKAN]**
+Kontak internal darurat: **[BELUM DITETAPKAN]**
+Kontak privasi publik: **[EMAIL RESMI BELUM DISEDIAKAN]**
 
 Jangan mengumumkan bahwa tidak ada dampak sebelum investigasi cukup. SOP ini harus diuji melalui simulasi sebelum layanan publik berjalan.
