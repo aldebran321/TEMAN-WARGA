@@ -14,3 +14,8 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 flutter:
   uses-material-design: true
+  assets:
+    - assets/wilayah/provinces.csv
+    - assets/wilayah/regencies.csv
+    - assets/wilayah/districts.csv
+    - assets/wilayah/villages.csv
