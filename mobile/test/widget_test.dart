@@ -1,7 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:teman_warga/main.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('home screen displays TEMAN WARGA branding and region selector', (tester) async {
     await tester.pumpWidget(const TemanWargaApp());
     await tester.pumpAndSettle();
