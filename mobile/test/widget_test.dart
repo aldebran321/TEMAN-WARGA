@@ -47,4 +47,20 @@ test('Indonesian region catalogue loads all four linked levels', () async {
   expect(districts, isNotEmpty);
   expect(catalogue.villagesFor(districts.first.id), isNotEmpty);
 });
+
+  testWidgets('account exposes legal center and report readiness screens', (tester) async {
+    await tester.pumpWidget(const TemanWargaApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Akun').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Privasi, Ketentuan & Pedoman Komunitas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Kebijakan Privasi'), findsOneWidget);
+    expect(find.text('DOKUMEN DRAF — belum final dan belum menjadi bukti kepatuhan hukum. Identitas pengelola serta kanal kontak masih harus dilengkapi.'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pusat Pelaporan'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pelaporan publik belum aktif'), findsOneWidget);
+  });
 }
