@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'region_catalog.dart';
+import 'legal_center.dart';
 
 void main() => runApp(const TemanWargaApp());
 
@@ -538,22 +539,63 @@ class _CategoryDetailPageState extends State<CategoryDetailPage> {
 
 class AccountTab extends StatelessWidget {
   const AccountTab({super.key});
+
   @override
-  Widget build(BuildContext context) => ListView(padding: const EdgeInsets.all(20), children: [
-    const CircleAvatar(radius: 34, backgroundColor: softGreen, child: Icon(Icons.people_outline, color: emerald, size: 34)),
-    const SizedBox(height: 16),
-    const Text('Tentang Aplikasi', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold, color: navy)),
-    const SizedBox(height: 8),
-    const Text('Masyarakat dapat membaca informasi publik tanpa membuat akun. Login akan disediakan khusus untuk admin pusat dan admin wilayah.'),
-    const SizedBox(height: 16),
-    const Card(elevation: 0, color: softGreen, child: ListTile(
-      leading: Icon(Icons.verified_user_outlined, color: emerald),
-      title: Text('Bukan aplikasi resmi pemerintah', style: TextStyle(fontWeight: FontWeight.bold)),
-      subtitle: Text('TEMAN WARGA merupakan platform informasi komunitas independen.'),
-    )),
-    const SizedBox(height: 8),
-    const ListTile(leading: Icon(Icons.offline_pin_outlined), title: Text('Ramah koneksi terbatas'), subtitle: Text('Wilayah dan kategori tersimpan secara lokal pada perangkat.')),
-    const ListTile(leading: Icon(Icons.privacy_tip_outlined), title: Text('Privasi dan keamanan'), subtitle: Text('Fitur laporan publik akan menerapkan moderasi dan perlindungan identitas.')),
-    const ListTile(leading: Icon(Icons.info_outline), title: Text('Versi aplikasi'), subtitle: Text('0.2.0 — Regional & Navigation')),
-  ]);
+  Widget build(BuildContext context) => ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          const CircleAvatar(
+            radius: 34,
+            backgroundColor: softGreen,
+            child: Icon(Icons.people_outline, color: emerald, size: 34),
+          ),
+          const SizedBox(height: 16),
+          const Text('Tentang Aplikasi',
+              style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold, color: navy)),
+          const SizedBox(height: 8),
+          const Text(
+            'Masyarakat dapat membaca informasi publik tanpa membuat akun. Login akan disediakan khusus untuk admin pusat dan admin wilayah.',
+          ),
+          const SizedBox(height: 16),
+          const Card(
+            elevation: 0,
+            color: softGreen,
+            child: ListTile(
+              leading: Icon(Icons.verified_user_outlined, color: emerald),
+              title: Text('Bukan aplikasi resmi pemerintah',
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text('TEMAN WARGA merupakan platform informasi komunitas independen.'),
+            ),
+          ),
+          const SizedBox(height: 8),
+          const ListTile(
+            leading: Icon(Icons.offline_pin_outlined),
+            title: Text('Ramah koneksi terbatas'),
+            subtitle: Text('Wilayah dan kategori tersimpan secara lokal pada perangkat.'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.shield_outlined, color: emerald),
+            title: const Text('Privasi, Ketentuan & Pedoman Komunitas'),
+            subtitle: const Text('Baca kebijakan dan aturan penggunaan Teman Warga.'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const LegalCenterPage()),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.report_outlined, color: emerald),
+            title: const Text('Pusat Pelaporan'),
+            subtitle: const Text('Lihat status dan kesiapan kanal pengaduan.'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const ReportReadinessPage()),
+            ),
+          ),
+          const ListTile(
+            leading: Icon(Icons.info_outline),
+            title: Text('Versi aplikasi'),
+            subtitle: Text('0.2.0 — Regional & Navigation'),
+          ),
+        ],
+      );
 }
