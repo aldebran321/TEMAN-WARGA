@@ -35,7 +35,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Informasi sedang disiapkan'), findsOneWidget);
   });
-}
 
 test('Indonesian region catalogue loads all four linked levels', () async {
   final catalogue = await RegionCatalog.load();
@@ -47,3 +46,4 @@ test('Indonesian region catalogue loads all four linked levels', () async {
   expect(districts, isNotEmpty);
   expect(catalogue.villagesFor(districts.first.id), isNotEmpty);
 });
+}
